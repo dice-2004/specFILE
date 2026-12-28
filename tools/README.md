@@ -25,7 +25,7 @@ python3 tools/check_spec.py path/to/spec.md # 指定した仕様書だけ
 | 仕様書 | 要件 ID が 11（完了の条件）に出てくる | 警告（骨子では見ない） |
 | 仕様書 | 承認済みなのに【未決: …】【仮定: …】が残っている | 警告（ユーザーが残すと決めたものは可） |
 
-エラーが 1 件でもあると終了コードが 1 になる。
+エラーが 1 件でもあると終了コードが 1 になる。PR を出したときと main に入ったときに、GitHub Actions（`.github/workflows/check-spec.yml`、チェック名 `check-spec`）がリポジトリ全体の確認を実行する。
 
 Claude Docs にある仕様書は、Markdown に書き出したファイルを指定して確かめる。
 
