@@ -1,0 +1,20 @@
+name: check-spec
+
+# マージの条件（必須チェック）に使う。paths で絞ると、対象外の PR でチェックが終わらずマージできなくなるため、絞らない。
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/check_spec.py
